@@ -1,0 +1,18 @@
+services:
+  db:
+    container_name: go_db
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5444:5432"
+    volumes:
+      - pgdataPG:/var/lib/postgresql
+  
+  api:
+    container_name: go_api
+
+volumes:
+  pgdataPG: {}
